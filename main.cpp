@@ -1,4 +1,4 @@
-#include "disco.h"
+#include "simulador.h"
 #include <iostream>
 #include <string>
 #include <algorithm>
@@ -128,6 +128,10 @@ static bool leer_configuracion(Configuracion& cfg) {
                  << cfg.min_archivo_kb << " KB).\n";
             continue;
         }
+        if (static_cast<long long>(cfg.max_archivo_kb) * 1024LL > disco_bytes) {
+            cout << "[ERROR] El tamano maximo excede el tamano del disco.\n";
+            continue;
+        }
         break;
     }
 
@@ -141,8 +145,7 @@ int main() {
         return 1;
     }
 
-    Disco disco(cfg);
-    cout << "\n";
-    disco.mostrar_estado();
+    Simulador sim(cfg);
+    sim.ejecutar();
     return 0;
 }
